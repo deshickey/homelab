@@ -62,6 +62,10 @@ spec:
               value: "localhost,127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
             - name: MM_BLEVESETTINGS_INDEXDIR
               value: /mattermost/bleve-indexes
+            - name: MM_SERVICESETTINGS_SITEURL
+              value: http://localhost:8065
+            - name: MM_SERVICESETTINGS_ALLOWCORSFROM
+              value: "*"
           volumeMounts:
             - name: data
               mountPath: /mattermost/data
