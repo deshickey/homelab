@@ -14,10 +14,9 @@ colima-up: ## Start Colima with 4 CPU, 12GB RAM, 60GB Disk and tune inotify limi
 cluster-up: ## Create KinD cluster from kind/cluster.yaml
 	kind create cluster --name $(CLUSTER_NAME) --config kind/cluster.yaml
 
-argocd-install: ## Install Argo CD and patch server Service to NodePort 30443
+argocd-install: ## Install Argo CD
 	kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f -
-	kubectl apply --server-side -n argocd -f https://githubusercontent.com
-	kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort", "ports": [{"name": "https", "port": 443, "protocol": "TCP", "targetPort": 8080, "nodePort": 30443}]}}'
+	kubectl apply --server-side --force-conflicts -k kind/argocd
 	kubectl rollout status deployment/argocd-server -n argocd --timeout=180s
 
 bootstrap: ## Apply Argo CD root App of Apps
