@@ -11,7 +11,6 @@ route:
 receivers:
   - name: mattermost-webhook
     webhook_configs:
-      # Replace YOUR_WEBHOOK_ID after creating an Incoming Webhook in Mattermost
       - url: http://dev-env-control-plane:30065/hooks/YOUR_WEBHOOK_ID
         send_resolved: true
 
