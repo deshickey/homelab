@@ -11,6 +11,7 @@ services:
       - "21065:21065"
     volumes:
       - homeassistant_config:/config
+      - ./homeassistant/configuration.yaml:/config/configuration.yaml
     networks:
       - kind
 
