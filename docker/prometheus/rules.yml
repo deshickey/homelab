@@ -28,3 +28,48 @@ groups:
           summary: "High memory usage on {{ $labels.instance }}"
           description: "Memory usage is above 85% (current value: {{ $value | printf \"%.1f\" }}%)."
 
+  - name: argocd-alerts
+    rules:
+      - alert: ArgoAppOutOfSync
+        expr: argocd_app_info{sync_status="OutOfSync"} == 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Argo app {{ $labels.name }} out of sync"
+          description: "Application {{ $labels.name }} (dest {{ $labels.dest_namespace }}) has been OutOfSync for 10m. Health: {{ $labels.health_status }}."
+
+      - alert: ArgoAppDegraded
+        expr: argocd_app_info{health_status="Degraded"} == 1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Argo app {{ $labels.name }} degraded"
+          description: "Application {{ $labels.name }} health is Degraded (sync: {{ $labels.sync_status }})."
+
+      - alert: ArgoAppUnknownHealth
+        expr: argocd_app_info{health_status="Unknown"} == 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Argo app {{ $labels.name }} health unknown"
+          description: "Application {{ $labels.name }} health has been Unknown for 10m — often a repo/cluster connectivity problem."
+
+      - alert: ArgoSyncFailed
+        expr: increase(argocd_app_sync_total{phase=~"Failed|Error"}[15m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "Argo sync failed for {{ $labels.name }}"
+          description: "A sync of {{ $labels.name }} ended in phase {{ $labels.phase }} in the last 15m."
+
+      - alert: ArgoMetricsDown
+        expr: up{namespace="argocd", service=~"argocd-metrics|argocd-server-metrics|argocd-repo-server"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Argo metrics target {{ $labels.service }} down"
+          description: "Prometheus cannot scrape {{ $labels.service }} in namespace argocd — Argo monitoring is blind until this recovers."

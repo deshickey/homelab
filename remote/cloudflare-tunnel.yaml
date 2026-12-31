@@ -5,10 +5,6 @@ services:
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     environment:
-      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
-    networks:
-      - kind
-
-networks:
-  kind:
-    external: true
+      - TUNNEL_TOKEN=eyJhIjoiZmI2MjAyOGJiMDA2MWYwOWU1YzUxYjIzZWFhMWE3MTUiLCJ0IjoiNmVkNmJiMTEtYjExNC00M2Q4LTkxM2ItY2ZlYjhhNTA0YmU2IiwicyI6Ik1EVmpaamc0WkRNdE5qaGxOaTAwWkdJM0xXSTVaV010T1RSbE5qVXdPREZsWkRBeCJ9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

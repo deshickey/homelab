@@ -45,6 +45,8 @@ spec:
             - name: http
               containerPort: 8065
           env:
+            - name: MM_SERVICESETTINGS_SITEURL
+              value: "https://lab.deshickey.com" 
             - name: TZ
               value: Europe/Dublin
             - name: MM_SQLSETTINGS_DRIVERNAME
